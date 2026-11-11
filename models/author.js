@@ -3,8 +3,9 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Author extends Model {
     static associate(models) {
-      this.hasMany(models.Article, {
-        foreignKey: 'author_id'
+      Author.hasMany(models.Article, {
+        foreignKey: 'author_id',
+        as: 'articles'
       });
     }
   }

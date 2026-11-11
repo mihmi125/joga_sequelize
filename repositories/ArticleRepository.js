@@ -1,6 +1,7 @@
 class ArticleRepository {
-  constructor(ArticleModel) {
+  constructor(ArticleModel, AuthorModel) {
     this.Article = ArticleModel;
+    this.Author = AuthorModel;
   }
 
   findAll = async () => {
@@ -9,7 +10,14 @@ class ArticleRepository {
 
   findBySlug = async (slug) => {
     return await this.Article.findOne({
-      where: { slug }
+      where: { slug },
+      include: [
+        {
+          model: this.Author,
+          as: 'author',
+          attributes: ['id', 'name']
+        }
+      ]
     });
   };
 }

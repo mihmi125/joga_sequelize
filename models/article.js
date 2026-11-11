@@ -4,15 +4,9 @@ const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Article extends Model {
     static associate(models) {
-      this.belongsTo(models.Author, {
-        foreignKey: {
-          name: 'AuthorId',
-          field: 'author_id'
-        }
-      });
-      this.belongsToMany(models.Tag, {
-        foreignKey: 'articleId',
-        through: 'ArticleTags'
+      Article.belongsTo(models.Author, {
+        foreignKey: 'author_id',
+        as: 'author'
       });
     }
   }

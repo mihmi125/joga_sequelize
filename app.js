@@ -1,6 +1,6 @@
 const express = require('express');
 
-const ArticleRepository = require('./repositories/ArticleRepository');
+const articleRepository = new ArticleRepository(this.db.Article, this.db.Author);
 const ArticleService = require('./services/ArticleService');
 const ArticleController = require('./controllers/ArticleController');
 const ArticleRouter = require('./routes/ArticleRouter');
