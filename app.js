@@ -28,13 +28,21 @@ class Application {
 
   configureRoutes() {
     // Article kihid
-    const articleRepository = new ArticleRepository(this.db.Article, this.db.Author);
+    const articleRepository = new ArticleRepository(
+      this.db.Article,
+      this.db.Author,
+      this.db.Tag
+    );
     const articleService = new ArticleService(articleRepository);
     const articleController = new ArticleController(articleService);
     const articleRouter = new ArticleRouter(articleController);
 
     // Author kihid
-    const authorRepository = new AuthorRepository(this.db.Author, this.db.Article);
+    const authorRepository = new AuthorRepository(
+      this.db.Author,
+      this.db.Article,
+      this.db.Tag
+    );
     const authorService = new AuthorService(authorRepository);
     const authorController = new AuthorController(authorService);
     const authorRouter = new AuthorRouter(authorController);
